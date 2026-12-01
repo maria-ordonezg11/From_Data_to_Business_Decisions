@@ -1,148 +1,150 @@
-# 📊 Proyecto RappiPlus: De datos a decisiones de negocio
+# 📊 RappiPlus Business Analytics Project: From Data to Business Decisions
+### Business Analytics End-to-End Project using Python, SQL, A/B Testing, and Dashboarding
 
-## 🧩 Introducción
-RappiPlus es un servicio de suscripción dentro del ecosistema de Rappi diseñado para aumentar la frecuencia de compra y el valor generado por usuario.
+## 🧩 Introduction
+RappiPlus is a subscription service within the Rappi ecosystem designed to increase purchase frequency and customer lifetime value.
 
-Sin embargo, existen preguntas clave que requieren análisis:
+However, several key business questions require further analysis:
 
-- ¿Los usuarios realmente compran más?
-- ¿El modelo está generando ganancias?
-- ¿Se están perdiendo oportunidades en el proceso de compra?
+- Are users actually purchasing more?
+- Is the business model generating profits?
+- Are there missed opportunities within the purchasing journey?
 
-Para responder estas preguntas, se trabaja con datos de pedidos, catálogo y marketing.  
-El análisis permitirá entender el desempeño del servicio y detectar oportunidades concretas de mejora.
+To answer these questions, we will work with order, catalog, and marketing data.
 
----
-
-## 🎯 Objetivo del proyecto
-A lo largo de este proyecto se responderán las siguientes preguntas:
-
-- ¿Podemos confiar en los datos?
-- ¿Estamos ganando dinero?
-- ¿Dónde se pierden los usuarios?
-- ¿Los usuarios regresan?
-- ¿Los cambios generan impacto?
-- ¿Cómo comunicamos todo esto?
+This analysis will help evaluate the service's performance and uncover actionable opportunities for improvement.
 
 ---
 
-## 🔄 Flujo del análisis
+## 🎯 Project Objective
+Throughout this project, we will answer the following business questions:
 
-Cada etapa se construye sobre la anterior y responde una pregunta distinta del negocio.
+- Can we trust the data?
+- Are we making money?
+- Where are users dropping off?
+- Are users coming back?
+- Do product changes generate measurable impact?
+- How can we communicate these insights effectively?
 
-### 📌 Pasos del análisis
+---
 
-| Paso | Pregunta clave                         | Resultado esperado                     |
+## 🔄 Analysis Workflow
+
+Each stage builds upon the previous one and addresses a different business question.
+
+### 📌 Analysis Steps
+
+| Step | Key Question                         | Expected Outcome                     |
 |------|--------------------------------------|--------------------------------------|
-| 1    | ¿Podemos confiar en los datos?        | Dataset limpio                        |
-| 2    | ¿El negocio es rentable?              | KPIs (Revenue, Cost, Profit)         |
-| 3    | ¿Dónde se pierden usuarios?           | Funnel de conversión                 |
-| 4    | ¿Los usuarios regresan?               | Análisis de cohortes                 |
-| 5    | ¿Los cambios funcionan?               | Test estadístico                     |
-| 6    | ¿Cómo comunicamos los insights?       | Dashboard                            |
+| 1    | Can we trust the data?               | Clean dataset                        |
+| 2    | Is the business profitable?          | KPIs (Revenue, Cost, Profit)         |
+| 3    | Where are users being lost?          | Conversion Funnel                    |
+| 4    | Are users returning?                 | Cohort Analysis                      |
+| 5    | Are the changes working?             | Statistical Testing                  |
+| 6    | How do we communicate insights?	    | Dashboard                            |
 
 ---
 
-## 🔹 Paso 1: Preparación y calidad de datos (Python)
+## 🔹 Step 1: Data Preparation and Quality Assessment (Python)
 
-### 🎯 Objetivo
-- Evaluar la calidad de los datos
-- Detectar inconsistencias
-- Limpiar y estructurar datasets
-- Generar datos listos para análisis
+### 🎯 Objective
+- Assess data quality
+- Detect inconsistencies
+- Clean and structure datasets
+- Generate analysis-ready data
 
-### 📦 Entregable
-- 3 datasets limpios
+### 📦 Deliverable
+- 3 cleaned datasets
 
-### 📂 Dataset del proyecto
+### 📂 Project Datasets
 
-El análisis comienza con tres fuentes principales:
+The analysis starts with three primary data sources:
 
 - `rappiplus_orders_raw.csv`
 - `rappiplus_catalog.csv`
 - `rappiplus_marketing_spend.csv`
 
 #### 📄 rappiplus_orders_raw.csv
-Cada fila representa un pedido realizado en la plataforma.
+Each row represents an order placed on the platform.
 
 #### 📄 rappiplus_catalog.csv
-Cada fila representa un producto disponible en la plataforma.
+Each row represents a product available on the platform.
 
 #### 📄 rappiplus_marketing_spend.csv
-Cada fila representa una inversión en marketing realizada por país y canal.
+Each row represents a marketing investment by country and acquisition channel.
 
 ---
 
-## 🔹 Paso 2: Análisis de rentabilidad del negocio (Python)
+## 🔹 Step 2: Business Profitability Analysis (Python)
 
-### 🎯 Objetivo
-- Cálculo de KPIs:
-  - Revenue (ingresos)
-  - Cost (costos)
-  - Profit (ganancias)
-- Identificación de segmentos rentables
-
----
-
-## 🔹 Paso 3: Análisis del funnel de conversión (SQL)
-
-### 🎯 Objetivo
-- Analizar el recorrido del usuario
-- Construir el funnel completo
-- Detectar puntos de abandono
-- Identificar el mayor *drop-off*
-
-### 🗂️ Fuente de datos
-- Tabla `events`
+### 🎯 Objective
+- Calculate key business KPIs:
+    - Revenue
+    - Cost
+    - Profit
+- Identify profitable customer segments
 
 ---
 
-## 🔹 Paso 4: Análisis de retención por cohortes (SQL)
+## 🔹 Step 3: Conversion Funnel Analysis (SQL)
 
-### 🎯 Objetivo
-- Analizar comportamiento en el tiempo
-- Construir cohortes
-- Obtener insights de retención
+### 🎯 Objective
+- Analyze the customer journey
+- Build the complete conversion funnel
+- Detect drop-off points
+- Identify the largest drop-off stage
 
-### 🗂️ Fuente de datos
-- Tabla `users` → Información de registro de usuarios  
-- Tabla `user_activity` → Actividad posterior al registro  
+### 🗂️ Data Source
+- `events` table
 
 ---
 
-## 🔹 Paso 5: Evaluación de impacto (A/B Testing con Python)
+## 🔹 Step 4: Cohort Retention Analysis (SQL)
 
-### 🎯 Objetivo
-- Analizar resultados del experimento
-- Generar recomendaciones
+### 🎯 Objective
+- Analyze customer behavior over time
+- Build retention cohorts
+- Generate retention insights
 
-### 🗂️ Fuente de datos
+### 🗂️ Data Sources
+- `users` table → User registration information  
+- `user_activity` table → Post-registration user activity
+
+---
+
+## 🔹 Step 5: Impact Evaluation (A/B Testing with Python)
+
+### 🎯 Objective
+- Analyze experiment results
+- Generate data-driven recommendations
+
+### 🗂️ Data Source
 - `/datasets/experiment_checkout_ui.csv`  
-Cada fila representa la participación de un usuario en un experimento A/B.
+Each row represents a user's participation in an A/B experiment.
 
 ---
 
-## 🔹 Paso 6: Dashboard y comunicación de insights
+## 🔹 Step 6: Dashboard Development and Insight Communication
 
-### 🎯 Objetivo
-- Traducir análisis en visualizaciones
-- Comunicar insights de forma clara
-- Utilizar datasets limpios generados en el Paso 1
+### 🎯 Objective
+- Transform analysis into visualizations
+- Communicate insights clearly
+- Leverage the cleaned datasets generated in Step 1
 
-### 📦 Entregable
-- Dashboard final
+### 📦 Deliverable
+- Final interactive dashboard
 
 ---
 
-## 🚀 Resultado esperado
+## 🚀 Expected Outcome
 
-Al finalizar el proyecto se contará con:
+By the end of this project, we will have:
 
-- Datos confiables y limpios
-- Métricas claras de negocio
-- Identificación de oportunidades de mejora
-- Evidencia estadística para toma de decisiones
-- Visualizaciones listas para stakeholders
+- Reliable and clean datasets
+- Clear business metrics
+- Identified opportunities for improvement
+- Statistical evidence for decision-making
+- Stakeholder-ready visualizations
 
 <p align="center">
   <img src="Vista_General_.PNG" width="700">
